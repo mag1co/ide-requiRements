@@ -1,0 +1,49 @@
+<!--suppress PluginXmlValidity, CheckTagEmptyBody -->
+<idea-plugin url="https://github.com/Fares-Abubaker">
+    <id>ru.faresabubaker.plugin.requirements</id>
+    <name>Requirements</name>
+    <version>SNAPSHOT</version>
+    <idea-version since-build="242.0"/> <!-- Adjust this to match your target IntelliJ version -->
+    <vendor email="fares.abubaker15@gmail.com" url="https://github.com/Fares-Abubaker">Fares Abubaker</vendor>
+    <description></description>
+    <change-notes></change-notes>
+
+    <depends>com.intellij.modules.platform</depends>
+    <depends>com.intellij.modules.lang</depends>
+    <depends optional="true" config-file="python-config.xml">com.intellij.modules.python</depends>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <fileType implementationClass="ru.meanmail.fileTypes.RequirementsFileType"
+                  language="requirements.txt"
+                  order="first"
+                  name="requirements.txt"
+                  fileNames="requirements.txt;constraints.txt"
+                  patterns="*requirements*.txt;*.txt"/>
+        <fileTypeDetector implementation="ru.meanmail.fileTypes.RequirementsFileTypeDetector"
+                          order="first"/>
+        <localInspection language="requirements.txt"
+                         shortName="requirements.ReferenceExistsInspection"
+                         suppressId="Requirements"
+                         groupName="Requirements"
+                         enabledByDefault="true"
+                         level="ERROR"
+                         displayName="File is not exists"
+                         implementationClass="ru.meanmail.codeInspection.ReferenceExistsInspection"/>
+        <errorHandler implementation="ru.meanmail.diagnostic.SentryErrorReporter"/>
+        <notificationGroup id="Requirements" displayType="BALLOON"/>
+    </extensions>
+
+    <extensions defaultExtensionNs="com.intellij.lang">
+        <parserDefinition language="requirements.txt"
+                          implementationClass="ru.meanmail.lang.RequirementsParserDefinition"/>
+        <syntaxHighlighterFactory language="requirements.txt"
+                                  implementationClass="ru.meanmail.fileTypes.RequirementsSyntaxHighlighterFactory"/>
+        <psiStructureViewFactory language="requirements.txt"
+                                 implementationClass="ru.meanmail.structure.RequirementsStructureViewFactory"/>
+        <commenter language="requirements.txt"
+                   implementationClass="ru.meanmail.lang.RequirementsCommenter"/>
+        <formatter language="requirements.txt"
+                   implementationClass="ru.meanmail.reformat.RequirementsFormattingModelBuilder"/>
+    </extensions>
+
+</idea-plugin>

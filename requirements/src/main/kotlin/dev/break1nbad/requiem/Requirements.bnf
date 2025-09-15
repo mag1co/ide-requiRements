@@ -1,0 +1,106 @@
+{
+  parserClass="dev.break1nbad.requiem.psi.parser.RequirementsParser"
+  parserUtilClass="com.intellij.lang.parser.GeneratedParserUtilBase"
+
+  extends="com.intellij.extapi.psi.ASTWrapperPsiElement"
+
+  psiClassPrefix=""
+  psiImplClassSuffix="Impl"
+  psiPackage="dev.break1nbad.requiem.psi"
+  psiImplPackage="dev.break1nbad.requiem.psi.impl"
+
+  elementTypeHolderClass="dev.break1nbad.requiem.psi.Types"
+  elementTypeClass="dev.break1nbad.requiem.psi.RequirementsElementType"
+  tokenTypeClass="dev.break1nbad.requiem.psi.RequirementsTokenType"
+
+  psiImplUtilClass="dev.break1nbad.requiem.psi.PsiImplUtil"
+}
+
+requirementsFile ::= line_*
+
+private line_ ::= (specification COMMENT? (EOL | <<eof>>)) | EOL
+private specification ::= (name_req
+                          | option
+                          | path_req
+                          | url_req)
+
+version_one   ::= version_cmp_stmt version_stmt
+version_cmp_stmt ::= VERSION_CMP
+version_stmt  ::= VERSION
+private version_many  ::= version_one (COMMA version_one)*
+versionspec   ::= LPARENTHESIS version_many RPARENTHESIS | version_many
+
+environment_marker ::= env_var ENV_MARKER env_var_value
+env_var ::= ENV_VAR
+env_var_value ::= ENV_VAR_VALUE | LPARENTHESIS env_var_value RPARENTHESIS | env_var_value AND env_var_value | env_var_value OR env_var_value
+
+extras_list ::= LBRACKET extras_list_items RBRACKET
+extras_list_items ::= (NAME (COMMA NAME)*)
+
+extras ::= LBRACKET RBRACKET | extras_list
+
+option ::= OPTION_NAME version_cmp_stmt? filepath_spec? COMMENT?
+name_req ::= NAME extras? versionspec? (SEMICOLON environment_marker)? COMMENT?
+path_req ::= editable_req | path_spec versionspec? (SEMICOLON environment_marker)? COMMENT?
+url_req ::= URL_SCHEME URL versionspec? (SEMICOLON environment_marker)? COMMENT?
+editable_req ::= EDITABLE filepath_spec versionspec? (SEMICOLON environment_marker)? COMMENT?
+
+filepath_spec ::= FILE_PATH
+
+private path_spec ::= path_url | filepath_spec
+private path_url ::= PATH_URL HASH egg_name
+egg_name ::= NAME
+
+URL ::= url_wo_scheme
+url_wo_scheme ::= hier_part
+
+refer_req ::= rfile_path LBRACKET req_name RBRACKET versionspec? COMMENT?
+req_name ::= NAME extras?
+rfile_path ::= REF_FILE_PATH
+
+hier_part ::= (SLASH SLASH authority path_abempty)
+    | path_absolute
+    | path_rootless
+
+authority   ::= (userinfo AT)? host (COLON port)?
+userinfo    ::= (
+                unreserved
+                | pct_encoded
+                | sub_delims
+                | COLON
+                )*
+host        ::= IP_literal | IPv4address | reg_name
+port        ::= DEC_OCTET*
+IP_literal  ::= LBRACKET ( IPv6address | IPvFuture)  RBRACKET
+IPvFuture   ::= VERSION_ID h16 (DOT | COLON | unreserved | sub_delims)+
+h16         ::= HEXDIG{1, 4}
+
+IPv6address   ::= (
+                  h16_colon h16_colon h16_colon h16_colon h16_colon h16_colon ls32
+                  | COLON COLON h16_colon h16_colon h16_colon h16_colon h16_colon ls32
+                  | h16?  COLON COLON h16_colon h16_colon h16_colon h16_colon ls32
+                  | (h16_colon? h16)? COLON COLON h16_colon h16_colon h16_colon ls32
+                  | ((h16_colon h16_colon)? h16)? COLON COLON h16_colon h16_colon ls32
+                  | (((h16_colon h16_colon h16_colon)? h16)? COLON COLON h16_colon ls32)
+                  | ((((h16_colon h16_colon h16_colon h16_colon)? h16)? COLON COLON) ls32)
+                  | (((((h16_colon h16_colon h16_colon h16_colon h16_colon)? h16)? COLON COLON) h16))
+                  | ((((((h16_colon h16_colon h16_colon h16_colon h16_colon h16_colon)? h16)? COLON COLON)))
+                  )
+
+h16_colon ::= h16 COLON
+ls32      ::= (h16 COLON h16) | IPv4address
+IPv4address ::= dec_octet DOT dec_octet DOT dec_octet DOT dec_octet
+dec_octet  ::= DEC_OCTET
+
+reg_name   ::= (unreserved | pct_encoded | sub_delims)*
+path_abempty  ::= (SLASH segment)*
+path_absolute ::= SLASH (segment_nz (SLASH segment)*)?
+path_rootless ::= segment_nz (SLASH segment)*
+
+segment       ::= pchar*
+segment_nz    ::= pchar+
+
+pchar         ::= unreserved | pct_encoded | sub_delims | COLON | AT
+pct_encoded   ::= PCT_ENCODED
+unreserved    ::= UNRESERVED
+sub_delims    ::= SUB_DELIMS

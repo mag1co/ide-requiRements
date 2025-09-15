@@ -1,0 +1,57 @@
+<idea-plugin>
+    <extensions defaultExtensionNs="com.intellij">
+        <localInspection language="requirements.txt"
+                         shortName="requirements.InstalledPackageInspection"
+                         suppressId="InstalledPackageInspection"
+                         groupName="Requiem"
+                         enabledByDefault="true"
+                         level="WARNING"
+                         displayName="Package is not installed"
+                         implementationClass="dev.break1nbad.requiem.codeInspection.InstalledPackageInspection"/>
+        <!-- Duplicate inspection moved to plugin.xml with enhanced configuration -->
+        <localInspection language="requirements.txt"
+                         shortName="requirements.UnusedInspection"
+                         suppressId="UnusedInspection"
+                         groupName="Requiem"
+                         enabledByDefault="true"
+                         level="WARNING"
+                         displayName="Unused package"
+                         implementationClass="dev.break1nbad.requiem.codeInspection.UnusedInspection"/>
+        <localInspection language="requirements.txt"
+                         shortName="requirements.UninstalledPackageInspection"
+                         suppressId="UninstallPackageInspection"
+                         groupName="Requiem"
+                         enabledByDefault="true"
+                         level="WARNING"
+                         displayName="Uninstall package"
+                         implementationClass="dev.break1nbad.requiem.codeInspection.UninstalledPackageInspection"/>
+        <localInspection language="requirements.txt"
+                         shortName="requirements.MergeExtrasInspection"
+                         suppressId="MergeExtrasInspection"
+                         groupName="Requiem"
+                         enabledByDefault="true"
+                         level="WARNING"
+                         displayName="Merge package extras"
+                         implementationClass="dev.break1nbad.requiem.codeInspection.MergeExtrasInspection"/>
+        <completion.contributor language="requirements.txt"
+                                implementationClass="dev.break1nbad.requiem.codeInsight.completion.RequirementsCompletionContributor"/>
+        <internalFileTemplate name="Blank Requirements File"/>
+        <internalFileTemplate name="Freeze Requirements File"/>
+        <createFromTemplateHandler implementation="dev.break1nbad.requiem.actions.RequirementsCreateFromTemplateHandler"/>
+    </extensions>
+
+    <actions>
+        <action id="requirements.InstallAllAction"
+                class="dev.break1nbad.requiem.actions.InstallAllAction"
+                text="Install All Packages"
+                description="Install all packages for this requirements file.">
+            <add-to-group group-id="EditorPopupMenu" anchor="first"/>
+        </action>
+        <action id="requirements.NewRequirementsFile"
+                class="dev.break1nbad.requiem.actions.CreateRequirementsFileAction">
+            <add-to-group group-id="NewGroup" anchor="before" relative-to-action="NewXml"/>
+        </action>
+    </actions>
+    
+    <!-- Optimized refresh mechanisms are implemented in Utils.kt -->
+</idea-plugin>

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" height="40px" width="40px" viewBox="0 0 40 40" version="1.1">
+    <!-- Background circle -->
+    <circle cx="20" cy="20" r="19" fill="#2c3e50" stroke="#f8f8f8" stroke-width="1"/>
+    
+    <!-- Big REQ letters -->
+    <g transform="translate(6, 13)" fill="#3498db" font-family="Arial, sans-serif" font-weight="bold">
+        <text x="0" y="0" font-size="12">R</text>
+        <text x="7" y="0" font-size="12">E</text>
+        <text x="14" y="0" font-size="12">Q</text>
+    </g>
+    
+    <!-- RequiRem text with emphasized R -->
+    <g transform="translate(8, 26)" font-family="Arial, sans-serif" font-weight="bold" font-size="7">
+        <text x="0" y="0" fill="#f8f8f8">Requi</text>
+        <text x="17" y="0" fill="#e74c3c">R</text>
+        <text x="22" y="0" fill="#f8f8f8">em</text>
+    </g>
+    
+    <!-- Small pip/package icon -->
+    <g transform="translate(28, 11)">
+        <rect x="0" y="0" width="6" height="6" fill="#e74c3c" rx="1" ry="1" />
+        <rect x="1" y="1" width="4" height="4" fill="#2c3e50" rx="0.5" ry="0.5" />
+    </g>
+</svg>

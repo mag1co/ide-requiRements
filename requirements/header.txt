@@ -1,0 +1,4 @@
+<!--suppress PluginXmlValidity, CheckTagEmptyBody -->
+<idea-plugin url="https://github.com/break1nbad/RequiRem">
+    <id>dev.break1nbad.requiem</id>
+    <name>RequiRem</name>

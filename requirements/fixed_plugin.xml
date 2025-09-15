@@ -1,0 +1,107 @@
+<!--suppress PluginXmlValidity, CheckTagEmptyBody -->
+<idea-plugin url="https://github.com/break1nbad/RequiRem">
+    <id>dev.break1nbad.requiem</id>
+    <name>RequiRem</name>
+    <version>SNAPSHOT</version>
+    <idea-version since-build="243.0"/> <!-- Updated to support 2024.3.5 -->
+    <vendor email="do@mag1.cc" url="https://github.com/break1nbad">break1nbad</vendor>
+    <description><![CDATA[
+      Enhanced Python Requirements file (.txt) support for PyCharm and other JetBrains IDEs with Python support.
+      
+      Features:
+      - Syntax highlighting for requirements.txt files
+      - Code completion for package names and versions
+      - Modern package information and version checking
+      - Intelligent error detection and quick-fixes
+      - Support for pip options and environment markers
+      - Advanced package installation and management with PyCharm 2024.3.5 API
+      - Robust handling of all package naming conventions
+      - Interactive notifications with action buttons
+      - Optimized performance with smart caching
+      
+      Work on this plugin was inspired by the idea and implementation of the original author, and also due to the suspension of work on the main plugin.
+    ]]></description>
+    <change-notes><![CDATA[
+      2024.3.2
+      - Updated plugin icon with RequiRem branding
+      - Fixed UI flickering issues when updating packages
+      - Optimized refresh mechanisms to rely more on IDE's internal systems
+      - Removed redundant code for better maintainability
+      - Enhanced error handling with better user notifications
+      - Fixed duplicate package detection to properly identify duplicates with different version specifications
+      - Improved real-time detection of manually added duplicates, including copy-paste operations
+      
+      2024.3.1
+      - Fully optimized for PyCharm 2024.3.5 API
+      - Modernized coroutine-based package management
+      - Enhanced notifications with interactive elements
+      - Improved package detection for all naming conventions
+      - Thread-safe caching with mutex protection
+      - Better error handling and recovery
+      - Structured concurrent operations
+      - Smart refresh mechanisms with optimized timing
+      - More accurate version detection and comparison
+      
+      2024.3.0
+      - Initial release of RequiRem
+      - Updated to support PyCharm 2024.3
+      - Performance improvements
+      - Enhanced caching system
+      - Improved error handling
+      - Modern UI with new logo
+      
+      Based on the original Requirements Pro plugin by Alexander Ivanov (@meanmail)    ]]></change-notes>
+
+    <depends>com.intellij.modules.platform</depends>
+    <depends>com.intellij.modules.lang</depends>
+    <depends optional="true" config-file="python-config.xml">com.intellij.modules.python</depends>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <fileType implementationClass="dev.break1nbad.requiem.fileTypes.RequirementsFileType"
+                  language="requirements.txt"
+                  order="first"
+                  name="requirements.txt"
+                  fileNames="requirements.txt;constraints.txt"
+                  patterns="*requirements*.txt;*.txt"/>
+        <fileTypeDetector implementation="dev.break1nbad.requiem.fileTypes.RequirementsFileTypeDetector"
+                          order="first"/>
+        <localInspection language="requirements.txt"
+                         shortName="requirements.ReferenceExistsInspection"
+                         suppressId="RequiRem"
+                         groupName="RequiRem"
+                         enabledByDefault="true"
+                         level="ERROR"
+                         displayName="File is not exists"
+                         implementationClass="dev.break1nbad.requiem.codeInspection.ReferenceExistsInspection"/>
+        <!-- Removed SentryErrorReporter as it connected to the previous project owner -->
+        <notificationGroup id="RequiRem" displayType="BALLOON"/>
+        
+        <!-- Project startup activity to enable requirements file change detection -->
+        <postStartupActivity implementation="dev.break1nbad.requiem.startup.RequirementsStartupActivity"/>
+        
+        <!-- Change listener activator for immediate duplicate detection while editing -->
+        <postStartupActivity implementation="dev.break1nbad.requiem.startup.RequirementsChangeListenerActivator"/>
+    </extensions>
+
+    <extensions defaultExtensionNs="com.intellij.lang">
+        <parserDefinition language="requirements.txt"
+                          implementationClass="dev.break1nbad.requiem.lang.RequirementsParserDefinition"/>
+        <syntaxHighlighterFactory language="requirements.txt"
+                                  implementationClass="dev.break1nbad.requiem.fileTypes.RequirementsSyntaxHighlighterFactory"/>
+        <psiStructureViewFactory language="requirements.txt"
+                                 implementationClass="dev.break1nbad.requiem.structure.RequirementsStructureViewFactory"/>
+        <commenter language="requirements.txt"
+                   implementationClass="dev.break1nbad.requiem.lang.RequirementsCommenter"/>
+        <formatter language="requirements.txt"
+                   implementationClass="dev.break1nbad.requiem.reformat.RequirementsFormattingModelBuilder"/>
+    </extensions>
+
+    <projectServices>
+        <!-- Register the file tracker service that monitors requirements files for changes -->
+        <service serviceImplementation="dev.break1nbad.requiem.file.RequirementsFileTracker"/>
+        
+        <!-- Register the direct edit tracker for handling copy-paste operations -->
+        <service serviceImplementation="dev.break1nbad.requiem.listener.DirectEditTracker"/>
+    </projectServices>
+
+</idea-plugin>

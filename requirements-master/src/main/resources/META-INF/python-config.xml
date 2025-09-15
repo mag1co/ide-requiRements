@@ -1,0 +1,62 @@
+<idea-plugin>
+    <extensions defaultExtensionNs="com.intellij">
+        <localInspection language="requirements.txt"
+                         shortName="requirements.InstalledPackageInspection"
+                         suppressId="InstalledPackageInspection"
+                         groupName="Requirements"
+                         enabledByDefault="true"
+                         level="WARNING"
+                         displayName="Package is not installed"
+                         implementationClass="ru.meanmail.codeInspection.InstalledPackageInspection"/>
+        <localInspection language="requirements.txt"
+                         shortName="requirements.DuplicatedInspection"
+                         suppressId="DuplicatedInspection"
+                         groupName="Requirements"
+                         enabledByDefault="true"
+                         level="WARNING"
+                         displayName="Duplicated package"
+                         implementationClass="ru.meanmail.codeInspection.DuplicatedInspection"/>
+        <localInspection language="requirements.txt"
+                         shortName="requirements.UnusedInspection"
+                         suppressId="UnusedInspection"
+                         groupName="Requirements"
+                         enabledByDefault="true"
+                         level="WARNING"
+                         displayName="Unused package"
+                         implementationClass="ru.meanmail.codeInspection.UnusedInspection"/>
+        <localInspection language="requirements.txt"
+                         shortName="requirements.UninstalledPackageInspection"
+                         suppressId="UninstallPackageInspection"
+                         groupName="Requirements"
+                         enabledByDefault="true"
+                         level="WARNING"
+                         displayName="Uninstall package"
+                         implementationClass="ru.meanmail.codeInspection.UninstalledPackageInspection"/>
+        <localInspection language="requirements.txt"
+                         shortName="requirements.MergeExtrasInspection"
+                         suppressId="MergeExtrasInspection"
+                         groupName="Requirements"
+                         enabledByDefault="true"
+                         level="WARNING"
+                         displayName="Merge package extras"
+                         implementationClass="ru.meanmail.codeInspection.MergeExtrasInspection"/>
+        <completion.contributor language="requirements.txt"
+                                implementationClass="ru.meanmail.codeInsight.completion.RequirementsCompletionContributor"/>
+        <internalFileTemplate name="Blank Requirements File"/>
+        <internalFileTemplate name="Freeze Requirements File"/>
+        <createFromTemplateHandler implementation="ru.meanmail.actions.RequirementsCreateFromTemplateHandler"/>
+    </extensions>
+
+    <actions>
+        <action id="requirements.InstallAllAction"
+                class="ru.meanmail.actions.InstallAllAction"
+                text="Install All Packages"
+                description="Install all packages for this requirements file.">
+            <add-to-group group-id="EditorPopupMenu" anchor="first"/>
+        </action>
+        <action id="requirements.NewRequirementsFile"
+                class="ru.meanmail.actions.CreateRequirementsFileAction">
+            <add-to-group group-id="NewGroup" anchor="before" relative-to-action="NewXml"/>
+        </action>
+    </actions>
+</idea-plugin>
